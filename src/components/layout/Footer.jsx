@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { Star } from "lucide-react";
 import { CONTENT } from "../../constants.jsx";
 
@@ -7,10 +8,10 @@ const Footer = () => {
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-12 lg:gap-8 mb-20">
           <div className="col-span-2 space-y-8">
-            <div className="flex items-center gap-3">
+            <Link to="/" className="flex items-center gap-3">
               <div className="w-9 h-9 bg-primary rounded-xl flex items-center justify-center text-white font-extrabold text-lg shadow-lg">K</div>
               <span className="font-display font-bold text-lg text-white">Kala POS</span>
-            </div>
+            </Link>
             <p className="text-white/40 text-sm leading-relaxed max-w-xs">
               Platform POS modern untuk bisnis retail, F&B, dan jasa profesional di seluruh Indonesia.
             </p>
@@ -22,7 +23,22 @@ const Footer = () => {
               <ul className="space-y-4">
                 {col.items.map((link) => (
                   <li key={link}>
-                    <a href="#" className="text-sm text-white/50 hover:text-white transition-colors">{link}</a>
+                    {link === "Tentang Kami" ? (
+                      <Link to="/about" className="text-sm text-white/50 hover:text-white transition-colors">
+                        {link}
+                      </Link>
+                    ) : (
+                      <a 
+                        href="#" 
+                        onClick={(e) => {
+                          e.preventDefault();
+                          window.scrollTo({ top: 0, behavior: 'smooth' });
+                        }}
+                        className="text-sm text-white/50 hover:text-white transition-colors"
+                      >
+                        {link}
+                      </a>
+                    )}
                   </li>
                 ))}
               </ul>
